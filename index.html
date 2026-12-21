@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Alireza Falahpour — Web Developer, creative digital builder.">
+<title>Alireza Falahpour — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--surface:#111111;--surface2:#151515;--gold:#d9b765;--gold2:#f1d99a;--text:#f5f2eb;--muted:#aaa49a;--line:#ffffff12;--font:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 10%,#d9b7650c,transparent 35%),radial-gradient(ellipse at 5% 80%,#d9b76508,transparent 32%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,calc(100% - 48px));margin:auto}
+.topbar{position:fixed;z-index:30;top:0;left:0;width:100%;display:flex;justify-content:center;padding:18px 18px;transition:padding .3s}
+.topbar-inner{width:min(1120px,100%);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-mini{font-size:12px;font-weight:800;letter-spacing:.13em;color:#e9e2d2;white-space:nowrap}
+.nav-wrap{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:5px;border:1px solid transparent;border-radius:999px;transition:.3s}
+.topbar.scrolled .nav-wrap{background:#111d;border-color:#d9b76538;box-shadow:0 10px 35px #0009;backdrop-filter:blur(18px)}
+nav{position:relative;display:flex;align-items:center;gap:3px}
+#pill{position:absolute;left:5px;top:5px;height:calc(100% - 10px);width:0;border-radius:999px;background:var(--gold);pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),width .3s}
+.nav-link{position:relative;z-index:1;padding:8px 12px;border-radius:999px;color:#c5c0b6;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:.2s}
+.nav-link:hover{color:var(--gold2);transform:translateY(-1px)}
+.nav-link.active{color:#17130a}
+.lang-btn{border:1px solid #d9b76566;background:#141414;color:var(--gold2);border-radius:999px;padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer;transition:.25s;white-space:nowrap}
+.lang-btn:hover{background:var(--gold);color:#17130a;transform:translateY(-2px)}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:150px 0 100px;isolation:isolate}
+.hero::before{content:"AF";position:absolute;z-index:-1;right:1%;top:17%;font-size:clamp(190px,35vw,470px);line-height:1;font-weight:900;letter-spacing:-.12em;color:#d9b76509}
+.hero::after{content:"";position:absolute;z-index:-1;width:500px;height:500px;right:-180px;bottom:-230px;border-radius:50%;background:radial-gradient(circle,#d9b7651c,transparent 68%)}
+.eyebrow,.kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(52px,10vw,116px);line-height:.93;letter-spacing:-.075em;margin:22px 0 20px;font-weight:900}
+h1 span{display:block}.gold{color:var(--gold)}
+.role{font-size:clamp(17px,2.3vw,22px);font-weight:600;letter-spacing:.13em;color:#e4dfd4}
+.hero-copy{max-width:570px;color:var(--muted);font-size:15px;margin:18px 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #d9b76555;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+.btn.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.btn:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 28px #d9b76520}
+.btn.primary:hover{background:var(--gold2)}
+section.content{padding:100px 0;border-top:1px solid var(--line)}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
+h2{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.06em;margin:8px 0 0}
+.note{max-width:390px;color:var(--muted);font-size:13px;margin:0}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel,.card{background:linear-gradient(145deg,#ffffff0b,#ffffff03);border:1px solid #d9b76526;border-radius:20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.panel{padding:30px}.panel p,.card p{color:var(--muted);margin:0}
+.panel strong{color:var(--gold2);font-weight:700}
+.panel:hover,.card:hover{transform:translateY(-4px);border-color:#d9b76577;box-shadow:0 16px 38px #0006,0 0 25px #d9b7650d}
+.facts{display:grid;gap:14px}.fact{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:12px}.fact:last-child{border:0;padding:0}.fact span:first-child{color:var(--muted)}.fact span:last-child{text-align:end}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{padding:25px;min-height:174px}
+.number{color:var(--gold);font-size:10px;letter-spacing:.16em;font-weight:800}
+h3{font-size:17px;margin:13px 0 8px}
+.card p{font-size:12px}
+.experience-panel{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.experience-panel p{max-width:680px}
+.status{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.project-empty{min-height:175px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed #d9b76555;border-radius:20px;background:linear-gradient(145deg,#d9b76508,#ffffff02);padding:30px}
+.project-empty .mark{font-size:32px;color:var(--gold);line-height:1}
+.project-empty h3{margin:12px 0 5px}
+.project-empty p{margin:0;color:var(--muted);font-size:13px}
+.contact-panel{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.contact-panel p{max-width:650px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#77736c;font-size:10px;letter-spacing:.1em}
+.foot{display:flex;justify-content:space-between;gap:16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+html[dir="rtl"] body{font-family:Vazirmatn, Tahoma, sans-serif}
+html[dir="rtl"] .hero::before{right:auto;left:2%;letter-spacing:-.04em}
+html[dir="rtl"] h1{letter-spacing:0;line-height:1.15}
+html[dir="rtl"] .eyebrow,html[dir="rtl"] .kicker{letter-spacing:0}
+html[dir="rtl"] .role{letter-spacing:0}
+html[dir="rtl"] .nav-link{letter-spacing:0}
+html[dir="rtl"] .btn{letter-spacing:0}
+html[dir="rtl"] .number,html[dir="rtl"] .status{letter-spacing:0}
+html[dir="rtl"] .fact span:last-child{text-align:left}
+html[dir="rtl"] .nav-wrap{direction:rtl}
+html[dir="rtl"] #pill{left:auto;right:5px}
+html[dir="rtl"] .brand-mini{letter-spacing:0}
+html[dir="rtl"] footer{letter-spacing:0}
+@media(max-width:900px){.nav-wrap{position:static;transform:none;order:3;width:100%;justify-content:center}.topbar-inner{flex-wrap:wrap;justify-content:space-between}.topbar{padding:12px 12px}.nav-link{padding:8px 9px;font-size:9px}.topbar.scrolled .nav-wrap{background:#111d;border-color:#d9b76538}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.container{width:calc(100% - 32px)}.topbar-inner{gap:9px}.brand-mini{font-size:10px}.nav-wrap{overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none}.nav-wrap::-webkit-scrollbar{display:none}nav{min-width:max-content}.nav-link{font-size:8px;padding:8px 9px}.lang-btn{padding:8px 11px}.hero{min-height:92svh;padding-top:165px}.about-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.heading{display:block}.note{margin-top:14px}.experience-panel,.contact-panel{align-items:flex-start;flex-direction:column}section.content{padding:76px 0}.panel{padding:23px}.foot{flex-direction:column}.hero::before{top:27%;font-size:54vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar" id="header">
+ <div class="topbar-inner">
+  <a class="brand-mini" href="#home">AF / PERSONAL</a>
+  <div class="nav-wrap"><nav id="nav" aria-label="Main navigation"><span id="pill" aria-hidden="true"></span>
+   <a class="nav-link active" href="#home" data-i18n="navHome">Home</a>
+   <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
+   <a class="nav-link" href="#skills" data-i18n="navSkills">Skills</a>
+   <a class="nav-link" href="#projects" data-i18n="navProjects">Projects</a>
+   <a class="nav-link" href="#experience" data-i18n="navExperience">Experience</a>
+   <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+  </nav></div>
+  <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">FA / فارسی</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home"><div class="container">
+ <div class="eyebrow" data-i18n="eyebrow">WELCOME TO MY PERSONAL SPACE</div>
+ <h1><span>ALIREZA</span><span class="gold">FALAHPOUR</span></h1>
+ <div class="role" data-i18n="role">WEB DEVELOPER</div>
+ <p class="hero-copy" data-i18n="heroCopy">I turn ideas into modern digital experiences through creative thinking, thoughtful design, and technology.</p>
+ <div class="actions"><a class="btn primary" href="#about" data-i18n="discover">DISCOVER MORE</a><a class="btn" href="#contact" data-i18n="connect">LET'S CONNECT</a></div>
+</div></section>
+<section class="content" id="about"><div class="container reveal">
+ <div class="heading"><div><div class="kicker" data-i18n="aboutKicker">01 / ABOUT</div><h2 data-i18n="aboutTitle">A little about me.</h2></div><p class="note" data-i18n="aboutNote">A creative approach to technology, design, and building useful digital products.</p></div>
+ <div class="about-grid">
+  <div class="panel"><p data-i18n="aboutText">I'm <strong>Alireza Falahpour</strong>, a Web Developer interested in technology, modern design, and digital creativity. I enjoy turning ideas into functional websites, management systems, and software experiences. I use modern development tools, including AI-assisted workflows, to explore solutions, bring concepts to life, and keep learning through hands-on work.</p></div>
+  <div class="panel facts">
+   <div class="fact"><span data-i18n="factName">Name</span><span>Alireza Falahpour</span></div>
+   <div class="fact"><span data-i18n="factRole">Role</span><span data-i18n="factRoleValue">Web Developer</span></div>
+   <div class="fact"><span data-i18n="factFocus">Focus</span><span data-i18n="factFocusValue">Web &amp; Digital Solutions</span></div>
+   <div class="fact"><span data-i18n="factApproach">Approach</span><span data-i18n="factApproachValue">Creative &amp; Modern</span></div>
+  </div>
+ </div>
+</div></section>
+<section class="content" id="skills"><div class="container reveal">
+ <div class="heading"><div><div class="kicker" data-i18n="skillsKicker">02 / SKILLS</div><h2 data-i18n="skillsTitle">What I work with.</h2></div><p class="note" data-i18n="skillsNote">Technologies and areas I explore while creating and developing digital projects.</p></div>
+ <div class="grid">
+  <article class="card"><div class="number">01</div><h3 data-i18n="skill1Title">Web Development</h3><p data-i18n="skill1Text">Building responsive websites and modern web experiences.</p></article>
+  <article class="card"><div class="number">02</div><h3 data-i18n="skill2Title">Frontend Development</h3><p data-i18n="skill2Text">Working with interface structure, styling, and interactions.</p></article>
+  <article class="card"><div class="number">03</div><h3 data-i18n="skill3Title">Python Development</h3><p data-i18n="skill3Text">Exploring programming, automation, and application logic.</p></article>
+  <article class="card"><div class="number">04</div><h3 data-i18n="skill4Title">Backend &amp; APIs</h3><p data-i18n="skill4Text">Learning to build application services and connect systems.</p></article>
+  <article class="card"><div class="number">05</div><h3 data-i18n="skill5Title">UI &amp; UX Design</h3><p data-i18n="skill5Text">Creating clear, modern, and user-friendly interfaces.</p></article>
+  <article class="card"><div class="number">06</div><h3 data-i18n="skill6Title">AI-Assisted Development</h3><p data-i18n="skill6Text">Using AI tools to accelerate exploration, implementation, and problem-solving.</p></article>
+ </div>
+</div></section>
+<section class="content" id="projects"><div class="container reveal">
+ <div class="heading"><div><div class="kicker" data-i18n="projectsKicker">03 / PROJECTS</div><h2 data-i18n="projectsTitle">Selected projects.</h2></div><p class="note" data-i18n="projectsNote">A dedicated space for projects that will be published here when they are ready to share.</p></div>
+ <div class="project-empty"><div><div class="mark">✳</div><h3 data-i18n="comingTitle">Projects coming soon</h3><p data-i18n="comingText">I'm preparing this space for future work. Check back soon.</p></div></div>
+</div></section>
+<section class="content" id="experience"><div class="container reveal">
+ <div class="heading"><div><div class="kicker" data-i18n="experienceKicker">04 / EXPERIENCE</div><h2 data-i18n="experienceTitle">Experience &amp; growth.</h2></div><p class="note" data-i18n="experienceNote">A continuing journey shaped by experimentation, learning, and hands-on development.</p></div>
+ <div class="panel experience-panel"><div><h3 data-i18n="experienceHeadline">Hands-on experience across digital projects.</h3><p data-i18n="experienceText">I have explored a range of web, software, and digital projects, developing practical experience through planning, designing, building, and improving ideas. I keep expanding my skills by working with new tools and turning challenges into opportunities to learn.</p></div><span class="status" data-i18n="experienceStatus">CONTINUOUS GROWTH</span></div>
+</div></section>
+<section class="content" id="contact"><div class="container reveal">
+ <div class="heading"><div><div class="kicker" data-i18n="contactKicker">05 / CONTACT</div><h2 data-i18n="contactTitle">Let's connect.</h2></div><p class="note" data-i18n="contactNote">Find me on GitHub and follow my development journey.</p></div>
+ <div class="panel contact-panel"><p data-i18n="contactText">Have an idea or want to connect? You can find me on GitHub.</p><a class="btn primary" href="https://github.com/AlirezaFP1" target="_blank" rel="noopener noreferrer"><span data-i18n="githubButton">VISIT MY GITHUB</span>&nbsp; ↗</a></div>
+</div></section>
+</main>
+<footer><div class="container foot"><span>© <span id="year"></span> ALIREZA FALAHPOUR</span><span data-i18n="footerText">DESIGNED WITH PURPOSE.</span></div></footer>
+<script>
+const translations={
+ en:{
+  navHome:"Home",navAbout:"About",navSkills:"Skills",navProjects:"Projects",navExperience:"Experience",navContact:"Contact",
+  eyebrow:"WELCOME TO MY PERSONAL SPACE",role:"WEB DEVELOPER",heroCopy:"I turn ideas into modern digital experiences through creative thinking, thoughtful design, and technology.",discover:"DISCOVER MORE",connect:"LET'S CONNECT",
+  aboutKicker:"01 / ABOUT",aboutTitle:"A little about me.",aboutNote:"A creative approach to technology, design, and building useful digital products.",
+  aboutText:"I'm <strong>Alireza Falahpour</strong>, a Web Developer interested in technology, modern design, and digital creativity. I enjoy turning ideas into functional websites, management systems, and software experiences. I use modern development tools, including AI-assisted workflows, to explore solutions, bring concepts to life, and keep learning through hands-on work.",
+  factName:"Name",factRole:"Role",factRoleValue:"Web Developer",factFocus:"Focus",factFocusValue:"Web & Digital Solutions",factApproach:"Approach",factApproachValue:"Creative & Modern",
+  skillsKicker:"02 / SKILLS",skillsTitle:"What I work with.",skillsNote:"Technologies and areas I explore while creating and developing digital projects.",
+  skill1Title:"Web Development",skill1Text:"Building responsive websites and modern web experiences.",skill2Title:"Frontend Development",skill2Text:"Working with interface structure, styling, and interactions.",skill3Title:"Python Development",skill3Text:"Exploring programming, automation, and application logic.",skill4Title:"Backend & APIs",skill4Text:"Learning to build application services and connect systems.",skill5Title:"UI & UX Design",skill5Text:"Creating clear, modern, and user-friendly interfaces.",skill6Title:"AI-Assisted Development",skill6Text:"Using AI tools to accelerate exploration, implementation, and problem-solving.",
+  projectsKicker:"03 / PROJECTS",projectsTitle:"Selected projects.",projectsNote:"A dedicated space for projects that will be published here when they are ready to share.",comingTitle:"Projects coming soon",comingText:"I'm preparing this space for future work. Check back soon.",
+  experienceKicker:"04 / EXPERIENCE",experienceTitle:"Experience & growth.",experienceNote:"A continuing journey shaped by experimentation, learning, and hands-on development.",experienceHeadline:"Hands-on experience across digital projects.",experienceText:"I have explored a range of web, software, and digital projects, developing practical experience through planning, designing, building, and improving ideas. I keep expanding my skills by working with new tools and turning challenges into opportunities to learn.",experienceStatus:"CONTINUOUS GROWTH",
+  contactKicker:"05 / CONTACT",contactTitle:"Let's connect.",contactNote:"Find me on GitHub and follow my development journey.",contactText:"Have an idea or want to connect? You can find me on GitHub.",githubButton:"VISIT MY GITHUB",footerText:"DESIGNED WITH PURPOSE."
+ },
+ fa:{
+  navHome:"خانه",navAbout:"درباره من",navSkills:"مهارت‌ها",navProjects:"پروژه‌ها",navExperience:"تجربه",navContact:"ارتباط",
+  eyebrow:"به فضای شخصی من خوش آمدید",role:"توسعه‌دهنده وب",heroCopy:"ایده‌ها را با خلاقیت، طراحی دقیق و فناوری به تجربه‌های دیجیتال مدرن تبدیل می‌کنم.",discover:"بیشتر درباره من",connect:"ارتباط با من",
+  aboutKicker:"۰۱ / درباره من",aboutTitle:"کمی درباره من.",aboutNote:"نگاهی خلاقانه به فناوری، طراحی و ساخت محصولات دیجیتال کاربردی.",
+  aboutText:"من <strong>علیرضا فلاح‌پور</strong> هستم؛ توسعه‌دهنده وب و علاقه‌مند به فناوری، طراحی مدرن و خلاقیت دیجیتال. از تبدیل ایده‌ها به وب‌سایت‌های کاربردی، سیستم‌های مدیریتی و تجربه‌های نرم‌افزاری لذت می‌برم. با استفاده از ابزارهای توسعه مدرن، از جمله جریان‌های کاری مبتنی بر هوش مصنوعی، راه‌حل‌های تازه را بررسی می‌کنم، ایده‌ها را به واقعیت نزدیک می‌کنم و با تجربه عملی به یادگیری ادامه می‌دهم.",
+  factName:"نام",factRole:"عنوان",factRoleValue:"توسعه‌دهنده وب",factFocus:"حوزه تمرکز",factFocusValue:"وب و راهکارهای دیجیتال",factApproach:"سبک کاری",factApproachValue:"خلاقانه و مدرن",
+  skillsKicker:"۰۲ / مهارت‌ها",skillsTitle:"حوزه‌های فعالیت من.",skillsNote:"فناوری‌ها و حوزه‌هایی که هنگام ساخت و توسعه پروژه‌های دیجیتال با آن‌ها کار و تجربه کسب می‌کنم.",
+  skill1Title:"توسعه وب",skill1Text:"ساخت وب‌سایت‌های واکنش‌گرا و تجربه‌های مدرن وب.",skill2Title:"توسعه فرانت‌اند",skill2Text:"کار روی ساختار رابط کاربری، استایل‌دهی و تعاملات.",skill3Title:"توسعه با پایتون",skill3Text:"یادگیری برنامه‌نویسی، خودکارسازی و منطق نرم‌افزار.",skill4Title:"بک‌اند و API",skill4Text:"یادگیری ساخت سرویس‌های نرم‌افزاری و اتصال سیستم‌ها.",skill5Title:"طراحی رابط و تجربه کاربری",skill5Text:"طراحی رابط‌های ساده، مدرن و کاربرپسند.",skill6Title:"توسعه با کمک هوش مصنوعی",skill6Text:"استفاده از ابزارهای هوش مصنوعی برای سرعت‌دادن به بررسی ایده‌ها، پیاده‌سازی و حل مسئله.",
+  projectsKicker:"۰۳ / پروژه‌ها",projectsTitle:"پروژه‌های منتخب.",projectsNote:"فضایی اختصاصی برای پروژه‌هایی که پس از آماده‌شدن، در این بخش منتشر خواهند شد.",comingTitle:"پروژه‌ها به‌زودی",comingText:"این بخش را برای انتشار کارهای آینده آماده می‌کنم. به‌زودی سر بزنید.",
+  experienceKicker:"۰۴ / تجربه",experienceTitle:"تجربه و پیشرفت.",experienceNote:"مسیر مداومی که با تجربه‌کردن، یادگیری و توسعه عملی شکل می‌گیرد.",experienceHeadline:"تجربه عملی در پروژه‌های دیجیتال متنوع.",experienceText:"در حوزه‌های مختلف وب، نرم‌افزار و پروژه‌های دیجیتال فعالیت و تجربه کسب کرده‌ام؛ از برنامه‌ریزی و طراحی تا ساخت و بهبود ایده‌ها. با کار روی ابزارهای جدید و تبدیل چالش‌ها به فرصت یادگیری، مهارت‌هایم را گسترش می‌دهم.",experienceStatus:"رشد و یادگیری مداوم",
+  contactKicker:"۰۵ / ارتباط",contactTitle:"در ارتباط باشیم.",contactNote:"من را در گیت‌هاب پیدا کنید و مسیر توسعه من را دنبال کنید.",contactText:"ایده‌ای دارید یا مایل به ارتباط هستید؟ از طریق گیت‌هاب با من در ارتباط باشید.",githubButton:"مشاهده گیت‌هاب من",footerText:"طراحی‌شده با هدفمندی."
+ }
+};
+const html=document.documentElement,langBtn=document.getElementById('langToggle');
+let currentLang=localStorage.getItem('alireza-site-language')||'en';
+function applyLanguage(lang){
+ currentLang=lang;const dict=translations[lang];
+ html.lang=lang;html.dir=lang==='fa'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key]!==undefined)el.innerHTML=dict[key]});
+ langBtn.textContent=lang==='en'?'FA / فارسی':'EN / English';
+ langBtn.setAttribute('aria-label',lang==='en'?'Switch to Persian':'Switch to English');
+ localStorage.setItem('alireza-site-language',lang);
+ requestAnimationFrame(()=>move(activeLink));
+}
+langBtn.addEventListener('click',()=>applyLanguage(currentLang==='en'?'fa':'en'));
+const header=document.getElementById('header'),nav=document.getElementById('nav'),pill=document.getElementById('pill'),links=[...document.querySelectorAll('.nav-link')],sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let activeLink=links[0];
+function move(link){if(!link)return;const n=nav.getBoundingClientRect(),r=link.getBoundingClientRect();pill.style.width=r.width+'px';const x=html.dir==='rtl'?(n.right-r.right):(r.left-n.left);pill.style.transform=`translateX(${html.dir==='rtl'?-x:x}px)`}
+function setActive(link){if(!link)return;activeLink=link;links.forEach(a=>{const yes=a===link;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});move(link)}
+links.forEach(a=>{a.addEventListener('click',()=>setActive(a));a.addEventListener('focus',()=>move(a))});
+if('IntersectionObserver'in window){
+ const sectionObserver=new IntersectionObserver(entries=>{const e=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(e){const a=links.find(x=>x.getAttribute('href')==='#'+e.target.id);if(a)setActive(a)}},{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});sections.forEach(s=>sectionObserver.observe(s));
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>revealObserver.observe(x));
+}else{document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'))}
+function scrollUpdate(){header.classList.toggle('scrolled',scrollY>28)}
+addEventListener('scroll',scrollUpdate,{passive:true});addEventListener('resize',()=>move(activeLink));addEventListener('load',()=>{move(activeLink);scrollUpdate()});
+document.getElementById('year').textContent=new Date().getFullYear();
+applyLanguage(currentLang);
+</script>
+</body>
+</html>

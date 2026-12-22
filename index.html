@@ -84,8 +84,52 @@ html[dir="rtl"] .nav-wrap{direction:rtl}
 html[dir="rtl"] #pill{left:auto;right:5px}
 html[dir="rtl"] .brand-mini{letter-spacing:0}
 html[dir="rtl"] footer{letter-spacing:0}
-@media(max-width:900px){.nav-wrap{position:static;transform:none;order:3;width:100%;justify-content:center}.topbar-inner{flex-wrap:wrap;justify-content:space-between}.topbar{padding:12px 12px}.nav-link{padding:8px 9px;font-size:9px}.topbar.scrolled .nav-wrap{background:#111d;border-color:#d9b76538}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.container{width:calc(100% - 32px)}.topbar-inner{gap:9px}.brand-mini{font-size:10px}.nav-wrap{overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none}.nav-wrap::-webkit-scrollbar{display:none}nav{min-width:max-content}.nav-link{font-size:8px;padding:8px 9px}.lang-btn{padding:8px 11px}.hero{min-height:92svh;padding-top:165px}.about-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.heading{display:block}.note{margin-top:14px}.experience-panel,.contact-panel{align-items:flex-start;flex-direction:column}section.content{padding:76px 0}.panel{padding:23px}.foot{flex-direction:column}.hero::before{top:27%;font-size:54vw}}
+@media(max-width:900px){
+ .topbar{padding:12px 14px}
+ .topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%}
+ .nav-wrap{position:static;transform:none;grid-column:1/-1;grid-row:2;width:100%;max-width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+ .nav-wrap::-webkit-scrollbar{display:none}
+ nav{min-width:max-content}
+ .nav-link{padding:8px 10px;font-size:9px}
+ .topbar.scrolled .nav-wrap{background:#111d;border-color:#d9b76538}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ html{scroll-padding-top:118px}
+ body{overflow-x:clip}
+ .container{width:calc(100% - 32px);max-width:100%}
+ .topbar{position:fixed;top:0;left:0;right:0;width:100%;padding:calc(9px + env(safe-area-inset-top)) 12px 8px;background:#0909;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateZ(0);will-change:transform}
+ .topbar.scrolled{background:#0909f2}
+ .topbar-inner{gap:8px}
+ .brand-mini{font-size:10px;letter-spacing:.08em}
+ .nav-wrap{padding:4px 0;border-radius:12px}
+ nav{gap:2px}
+ .nav-link{font-size:9px;padding:8px 10px}
+ .lang-btn{padding:8px 11px;font-size:9px}
+ .hero{min-height:92svh;min-height:92vh;padding:155px 0 75px}
+ h1{font-size:clamp(43px,12vw,66px);overflow-wrap:anywhere}
+ .hero-copy{font-size:14px;max-width:100%}
+ .about-grid,.grid{grid-template-columns:minmax(0,1fr)}
+ .heading{display:block}
+ .note{margin-top:14px;max-width:100%}
+ .experience-panel,.contact-panel{align-items:flex-start;flex-direction:column}
+ section.content{padding:72px 0}
+ .panel{padding:22px;min-width:0}
+ .card{min-width:0}
+ .fact{flex-wrap:wrap}
+ .foot{flex-direction:column}
+ .hero::before{top:27%;font-size:54vw}
+ .hero::after{width:300px;height:300px;right:-140px}
+ .actions{gap:9px}
+ .btn{padding:0 16px;max-width:100%}
+}
+@media(max-width:380px){
+ .topbar{padding-left:9px;padding-right:9px}
+ .nav-link{font-size:8px;padding:8px 8px}
+ .brand-mini{font-size:9px}
+ .lang-btn{padding:7px 9px}
+ h1{font-size:clamp(39px,11.5vw,48px)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -197,7 +241,7 @@ if('IntersectionObserver'in window){
  const sectionObserver=new IntersectionObserver(entries=>{const e=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(e){const a=links.find(x=>x.getAttribute('href')==='#'+e.target.id);if(a)setActive(a)}},{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});sections.forEach(s=>sectionObserver.observe(s));
  const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>revealObserver.observe(x));
 }else{document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'))}
-function scrollUpdate(){header.classList.toggle('scrolled',scrollY>28)}
+function scrollUpdate(){header.classList.toggle('scrolled',(window.scrollY||document.documentElement.scrollTop)>28)}
 addEventListener('scroll',scrollUpdate,{passive:true});addEventListener('resize',()=>move(activeLink));addEventListener('load',()=>{move(activeLink);scrollUpdate()});
 document.getElementById('year').textContent=new Date().getFullYear();
 applyLanguage(currentLang);
